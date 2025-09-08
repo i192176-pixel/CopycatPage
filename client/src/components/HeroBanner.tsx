@@ -108,7 +108,7 @@ export default function HeroBanner({ onRequestInfo }: HeroBannerProps) {
           </div>
 
           {/* Hero Form */}
-          <div className="bg-white rounded-2xl p-8 shadow-2xl">
+          <div className="bg-white rounded-2xl p-8 shadow-2xl" data-testid="hero-form">
             <h2 className="text-2xl font-bold text-gray-800 mb-6" data-testid="form-title">Request More Information</h2>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Header from "@/components/Header";
 import HeroBanner from "@/components/HeroBanner";
 import AtGlance from "@/components/AtGlance";
@@ -11,13 +10,14 @@ import Instructors from "@/components/Instructors";
 import BootcampOutcomes from "@/components/BootcampOutcomes";
 import AdmissionsProcess from "@/components/AdmissionsProcess";
 import Footer from "@/components/Footer";
-import RequestInfoModal from "@/components/RequestInfoModal";
 
 export default function Home() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
+  const scrollToForm = () => {
+    const formElement = document.querySelector('[data-testid="hero-form"]');
+    if (formElement) {
+      formElement.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <div className="uta">
@@ -39,21 +39,20 @@ export default function Home() {
         </div>
       </div>
 
-      <Header onRequestInfo={openModal} />
+      <Header onRequestInfo={scrollToForm} />
       <main id="main_content">
-        <HeroBanner onRequestInfo={openModal} />
+        <HeroBanner onRequestInfo={scrollToForm} />
         <AtGlance />
         <LearningExperience />
         <CareerOpportunities />
         <AlumniSuccess />
         <CourseSelection />
         <BootcampCourses />
-        <Instructors onRequestInfo={openModal} />
-        <BootcampOutcomes onRequestInfo={openModal} />
+        <Instructors onRequestInfo={scrollToForm} />
+        <BootcampOutcomes onRequestInfo={scrollToForm} />
         <AdmissionsProcess />
       </main>
       <Footer />
-      <RequestInfoModal isOpen={isModalOpen} onClose={closeModal} />
     </div>
   );
 }
