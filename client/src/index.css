@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --uni_color_primary: hsl(205, 100%, 35%);
+  --uni_color_secondary: hsl(205, 100%, 35%);
+  --uni_color_tertiary: hsl(205, 100%, 35%);
+  --uni_color_quaternary: hsl(205, 79%, 25%);
+  --qs_light_blue: hsl(205, 100%, 35%);
+  --bg_black: hsl(0, 0%, 0%);
+  --bg_white: hsl(0, 0%, 100%);
+  --bg_light_blue: hsl(214, 100%, 97%);
+  --bg_light_gray: hsl(0, 0%, 98%);
+  --bg_dark_blue: hsl(215, 47%, 13%);
+  --white: hsl(0, 0%, 100%);
+  --black: hsl(0, 0%, 0%);
+  --gray_light: hsl(0, 0%, 40%);
+  --gray_dark: hsl(0, 0%, 14%);
+  --border-gray: hsl(0, 0%, 91%);
+  --radius: 8px;
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(222, 84%, 5%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(222, 84%, 5%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(222, 84%, 5%);
+  --primary: hsl(205, 100%, 35%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(210, 40%, 96%);
+  --secondary-foreground: hsl(222, 84%, 5%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215, 16%, 47%);
+  --accent: hsl(210, 40%, 96%);
+  --accent-foreground: hsl(222, 84%, 5%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --ring: hsl(222, 84%, 5%);
+  --font-sans: 'Manrope', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  outline: 0;
+  box-shadow: none;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .top-bar-area {
+    background: var(--bg_light_gray);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-gray);
+  }
+
+  .btn-qs-theme {
+    background: var(--uni_color_primary);
+    color: var(--white);
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+  }
+
+  .btn-qs-theme:hover {
+    background: var(--uni_color_quaternary);
+    transform: translateY(-2px);
+    color: var(--white);
+  }
+
+  .heroBanner_area {
+    background: linear-gradient(135deg, var(--bg_dark_blue) 0%, var(--uni_color_primary) 100%);
+    color: var(--white);
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .heroBanner_area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: url('https://di3xp7dfi3cq.cloudfront.net/media/wysiwyg/marketing/static/cs/cyber-security-certification-hero-img.webp') no-repeat center center;
+    background-size: cover;
+    opacity: 0.3;
+  }
+
+  .course-card {
+    background: var(--bg_white);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+  }
+
+  .course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    border-color: var(--uni_color_primary);
+  }
+
+  .pricing-card {
+    background: var(--bg_white);
+    border: 2px solid var(--border-gray);
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .pricing-card.featured {
+    border-color: var(--uni_color_primary);
+    transform: scale(1.05);
+  }
+
+  .pricing-amount {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--uni_color_primary);
+    margin: 20px 0;
+  }
+
+  .company-logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    align-items: center;
+    padding: 40px 0;
+  }
+
+  .company-logo {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+    filter: grayscale(100%);
+  }
+
+  .company-logo:hover {
+    opacity: 1;
+    filter: grayscale(0%);
+  }
+
+  .timeline {
+    position: relative;
+    padding: 40px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--uni_color_primary);
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin: 40px 0;
+    width: 45%;
+  }
+
+  .timeline-item:nth-child(even) {
+    margin-left: auto;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--uni_color_primary);
+    border-radius: 50%;
+    top: 20px;
+  }
+
+  .timeline-item:nth-child(odd)::before {
+    right: -55px;
+  }
+
+  .timeline-item:nth-child(even)::before {
+    left: -55px;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+  }
+
+  .modal-content {
+    background: var(--bg_white);
+    margin: 5% auto;
+    padding: 40px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  @media (max-width: 768px) {
+    .timeline::before {
+      left: 20px;
+    }
+    
+    .timeline-item {
+      width: calc(100% - 60px);
+      margin-left: 60px !important;
+    }
+    
+    .timeline-item::before {
+      left: -55px !important;
+    }
+
+    .pricing-card.featured {
+      transform: none;
+    }
+  }
+}
